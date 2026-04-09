@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <form [formGroup]="equipoForm" (ngSubmit)="onSubmit()" class="card p-4 shadow-sm">
+    <h4 class="text-success">Añadir Nuevo Equipo</h4>
+    <div class="mb-3">
+      <label class="form-label">Nombre del Equipo</label>
+      <input type="text" formControlName="nombre" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">País</label>
+      <input type="text" formControlName="pais" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Títulos</label>
+      <input type="number" formControlName="titulos" class="form-control">
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary" [disabled]="equipoForm.invalid">Guardar</button>
+      <button type="button" class="btn btn-secondary" routerLink="/sudamericana">Volver</button>
+    </div>
+  </form>
+</div>

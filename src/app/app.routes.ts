@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
 
-
 export const routes: Routes = [
+  
   {
-    path: '',
-    loadComponent: () => import('./pages/counter/counter-page.component')
+    path: 'sudamericana',
+    loadChildren: () => import('./pages/sudamericana/sudamericana.routes')
   },
   {
     path: 'hero',
@@ -20,10 +20,23 @@ export const routes: Routes = [
   },
   {
     path: 'users',
-    loadChildren: () => import('./pages/user/user.routes'),
+    loadChildren: () => import('./pages/user/user.routes')
   },
   {
+    path: 'counter',
+    loadComponent: () => import('./pages/counter/counter-page.component')
+  },
+
+  
+  {
+    path: '',
+    redirectTo: 'sudamericana',
+    pathMatch: 'full'
+  },
+
+  
+  {
     path: '**',
-    redirectTo: ''
+    redirectTo: 'sudamericana'
   }
 ];

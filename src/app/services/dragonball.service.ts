@@ -10,16 +10,17 @@ const loadFromLocalStorage = (): Character[] => {
   providedIn: 'root'
 })
 export class DragonballService {
-  characters = signal<Character[]>(loadFromLocalStorage());
+  
+  public characters = signal<Character[]>(loadFromLocalStorage());
 
-  saveToLocalStorage = effect(() => {
-    localStorage.setItem('characters', JSON.stringify(this.characters));
-  });
-
-  addCharacter(character: Character): void{
-    this.characters.update((values) => [...values, character]);
+  constructor() {
+    // EL EFFECT VA AQUÍ ADENTRO
+    effect(() => {
+      localStorage.setItem('characters', JSON.stringify(this.characters()));
+    });
   }
 
+  addCharacter(character: Character): void {
+    this.characters.update((values) => [...values, character]);
+  }
 }
-
-

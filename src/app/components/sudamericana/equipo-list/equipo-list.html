@@ -1,0 +1,42 @@
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-center align-items-center position-relative">
+        <h1 class="mb-0">🏆 Sudamericana 2026 🏆</h1>
+        <button class="btn btn-light btn-sm position-absolute end-0 me-3" routerLink="create-equipo">
+            Nuevo Equipo
+        </button>
+    </div>
+
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr>
+                <th style="width: 80px;">#Nro Equipo</th> <th>Equipo Participante</th>
+                <th>País</th>
+                <th>Títulos</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (item of srv.equipos(); track item.id) {
+            <tr>
+                <td class="fw-bold text-secondary">#Nro{{ item.id }}</td>
+                
+                <td>{{ item.nombre }}</td>
+                <td>{{ item.pais }}</td>
+                <td>
+                    <span class="badge bg-warning text-dark">
+                        {{ item.titulos }} ⭐
+                    </span>
+                </td>
+                <td class="text-center">
+                    <button [routerLink]="[item.id]" class="btn btn-sm btn-outline-primary me-2">
+                        Editar
+                    </button>
+                    <button (click)="onDelete(item.id!)" class="btn btn-sm btn-outline-danger">
+                        Borrar
+                    </button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
